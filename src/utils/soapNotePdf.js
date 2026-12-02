@@ -26,10 +26,12 @@ const VALUE_X = 250
 const LABEL_SIZE = 10.7
 const BODY_SIZE = 10
 const MIN_BODY_SIZE = 7
+const MIN_LABEL_SIZE = 7
 // Name / D.O.B header row, drawn above the titles (as on the paper form).
+// Two columns only: Name takes most of the width; D.O.B needs room for MM/DD/YYYY.
 const HEAD_TOP = -62
 const HEAD_BOTTOM = -12
-const HEAD_COLS = [LEFT, 403, 741, RIGHT]
+const HEAD_COLS = [LEFT, 780, RIGHT]
 
 function setFont(doc, style = 'normal', size = LABEL_SIZE, color = BLACK) {
   doc.setFont('helvetica', style)
@@ -86,6 +88,26 @@ function textBlock(doc, value, xPx, topPx, rightPx, bottomPx) {
   return lines.slice(fits)
 }
 
+/**
+ * Draws one line of text into a fixed-width slot: shrinks the font first, then
+ * truncates with an ellipsis only if it still does not fit at the minimum size.
+ */
+function fitLine(doc, str, xPx, yPx, maxWmm, { size = LABEL_SIZE, minSize = MIN_LABEL_SIZE, style = 'normal' } = {}) {
+  if (!str) return
+  let s = size
+  setFont(doc, style, s)
+  while (s > minSize && doc.getTextWidth(str) > maxWmm) {
+    s -= 0.25
+    setFont(doc, style, s)
+  }
+  let out = str
+  if (doc.getTextWidth(out) > maxWmm) {
+    while (out.length > 1 && doc.getTextWidth(`${out}…`) > maxWmm) out = out.slice(0, -1)
+    out = `${out}…`
+  }
+  text(doc, out, xPx, yPx, { style, size: s })
+}
+
 function drawHeader(doc, note) {
   doc.setDrawColor(...BLACK)
   doc.setLineWidth(BORDER)
@@ -93,11 +115,8 @@ function drawHeader(doc, note) {
   HEAD_COLS.slice(1, -1).forEach(x => doc.line(X(x), Y(HEAD_TOP), X(x), Y(HEAD_BOTTOM)))
   const mid = (HEAD_TOP + HEAD_BOTTOM) / 2
   const cell = (label, value, x, right) => {
-    setFont(doc, 'normal', LABEL_SIZE)
     const maxW = (right - x - 24) * S
-    let str = `${label} ${value || ''}`
-    while (str.length > label.length + 1 && doc.getTextWidth(str) > maxW) str = str.slice(0, -1)
-    text(doc, str, x + 12, mid)
+    fitLine(doc, `${label} ${value || ''}`, x + 12, mid, maxW)
   }
   cell('Name:', note.childName, HEAD_COLS[0], HEAD_COLS[1])
   cell('D.O.B:', formatDate(note.dob), HEAD_COLS[1], HEAD_COLS[2])
@@ -167,7 +186,13 @@ function drawSoapPage(doc, { note, page, therapist }) {
     text(doc, times, VALUE_X + labelW / S + 18, 191, { size: BODY_SIZE })
   }
   const therapistId = [therapist.name, therapist.title, therapist.license].filter(Boolean).join(' ')
-  text(doc, `Therapist / License #:   / ${therapistId}`, VALUE_X, 253)
+  fitLine(
+    doc,
+    `Therapist / License #:   / ${therapistId}`,
+    VALUE_X,
+    253,
+    (RIGHT - VALUE_X - 15) * S,
+  )
 
   if (page.location) {
     setFont(doc, 'bold', LABEL_SIZE)
