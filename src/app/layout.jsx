@@ -1,8 +1,8 @@
 import './globals.css'
 
 export const metadata = {
-  title: 'Early Steps Provider Portal',
-  description: 'Broward Early Steps therapy provider invoice portal',
+  title: 'Little Step Portal',
+  description: 'Little Step Portal — service logs and SOAP notes for Broward Early Steps therapy providers',
   icons: { icon: '/favicon.svg' },
   robots: { index: false, follow: false },
 }

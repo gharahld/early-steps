@@ -109,10 +109,10 @@ export function Dashboard({ profile, profileLoaded, onSaveProfile, onNewInvoice,
             background: 'linear-gradient(135deg,#3b82f6,#6366f1)',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             fontWeight: '800', color: '#fff', fontSize: '13px',
-          }}>ES</div>
+          }}>LS</div>
           <div>
-            <div style={{ color: '#fff', fontWeight: '700', fontSize: '13px' }}>Broward Early Steps</div>
-            <div className="portal-dash-hide-xs" style={{ color: '#94a3b8', fontSize: '10px', letterSpacing: '0.06em' }}>PROVIDER PORTAL</div>
+            <div style={{ color: '#fff', fontWeight: '700', fontSize: '13px' }}>Little Step Portal</div>
+            <div className="portal-dash-hide-xs" style={{ color: '#94a3b8', fontSize: '10px', letterSpacing: '0.06em' }}>THERAPY PROVIDER FORMS</div>
           </div>
         </div>
       </div>

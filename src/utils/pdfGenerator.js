@@ -341,7 +341,7 @@ export function invoicePdfFilename(header) {
  * in viewers that honor PrintScaling=None.
  */
 export function applyPrintSettings(doc, title) {
-  doc.setProperties({ title, creator: 'Early Steps Provider Portal' })
+  doc.setProperties({ title, creator: 'Little Step Portal' })
   if (typeof doc.viewerPreferences === 'function') {
     doc.viewerPreferences({ DisplayDocTitle: true, PrintScaling: 'None', PrintClip: 'CropBox' })
   }

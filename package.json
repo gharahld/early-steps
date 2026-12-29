@@ -1,7 +1,7 @@
 {
-  "name": "early-steps-portal",
+  "name": "little-step-portal",
   "version": "1.0.0",
-  "description": "Broward Early Steps – Therapy Provider Invoice Portal",
+  "description": "Little Step Portal – service logs and SOAP notes for Broward Early Steps therapy providers",
   "type": "module",
   "engines": {
     "node": ">=22"
