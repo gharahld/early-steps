@@ -1,6 +1,6 @@
-# Broward Early Steps — Provider Forms Portal
+# Little Step Portal
 
-A **Next.js** + React web app for Broward Early Steps therapy providers to fill out, sign, download, and print two forms, each as its own PDF:
+**Little Step Portal** is a **Next.js** + React web app for Broward Early Steps therapy providers to fill out, sign, download, and print two forms, each as its own PDF:
 
 - **Monthly Service Log / Invoice** — matches the V2024 Broward Early Steps form (8 visits per page; extra visits continue on another identical page).
 - **Daily SOAP Note** — matches the Grounded Ventures, LLC daily SOAP note.
